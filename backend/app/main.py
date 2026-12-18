@@ -49,7 +49,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Card G", lifespan=lifespan)
+app = FastAPI(title="Card G", version="0.0.1", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,

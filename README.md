@@ -1,5 +1,7 @@
 # Card G
 
+Versão 0.0.1
+
 Jogo web de colecionar cartas com personagens originais.
 
 - **Backend:** FastAPI + SQLite (`backend/`)
