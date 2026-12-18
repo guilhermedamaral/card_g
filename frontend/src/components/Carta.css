@@ -46,14 +46,26 @@
 .selo .valor { font-size: 1.5rem; font-weight: 800; font-style: italic; }
 
 .carta-arte {
+  position: relative;
   flex: 1;
   margin: 8px;
   border: 1px dashed rgba(255, 255, 255, 0.2);
   border-radius: 6px;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+/* Imagem ocupa toda a área da arte; o elo fica por cima, embaixo */
+.carta-arte img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.carta-arte:has(img) { border-style: solid; border-color: var(--cor); }
+.carta-arte:has(img) .elo { position: absolute; bottom: 6px; }
 
 /* Selo do elo da carta do jogador */
 .elo {

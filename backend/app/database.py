@@ -43,6 +43,13 @@ CARTAS = [
     (10, "Naruto Uzumaki", "Ninja da Folha", "naruto", "Lendária", 9, 6, 12),
 ]
 
+# Imagem de cada carta (arquivo em frontend/public/cartas/). Carta sem imagem
+# mostra só o fundo da cor do tier.
+IMAGENS = {
+    6: "/cartas/konohamaru.svg",
+    7: "/cartas/sakura.svg",
+}
+
 # (id, nome, anime, valor, raridade_base)
 PACOTES = [
     (1, "Pacote Inicial", "original", 1, 1),

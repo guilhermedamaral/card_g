@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
-from .database import TIERS, adicionar_carta, elo_por_copias, get_connection, init_db
+from .database import IMAGENS, TIERS, adicionar_carta, elo_por_copias, get_connection, init_db
 
 JOGADOR_ID = 1
 MAX_POR_VEZ = 10  # quantos pacotes dá para comprar ou abrir de uma vez
@@ -36,6 +36,7 @@ def montar_carta(row) -> dict:
     """Carta do jogador com a sigla do tier e o progresso até o próximo elo."""
     carta = dict(row)
     carta["tier_sigla"] = TIERS.get(carta["tier"], "?")
+    carta["imagem"] = IMAGENS.get(carta["id"])
     e = elo_por_copias(carta["copias"])
     carta["multiplicador"] = e["multiplicador"]
     carta["proximo_elo"] = e["proximo_elo"]

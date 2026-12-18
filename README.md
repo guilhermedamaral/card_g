@@ -38,3 +38,7 @@ npm run dev
 ```
 
 Abra http://localhost:5173. O Vite repassa as chamadas `/api` para o backend.
+
+## Imagens das cartas
+
+Coloque a imagem em `frontend/public/cartas/` (png, jpg ou svg, de preferência em pé, 4:5) e ligue ela à carta no dicionário `IMAGENS` em `backend/app/database.py`, pelo id da carta. Exemplo: `6: "/cartas/konohamaru.svg"`. Depois reinicie o backend.

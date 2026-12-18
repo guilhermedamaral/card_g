@@ -35,6 +35,7 @@ export default function Carta({ carta, onClick }) {
       </div>
 
       <div className="carta-arte">
+        {carta.imagem && <img src={carta.imagem} alt={carta.nome} />}
         <span className={`elo elo-${carta.elo.toLowerCase()}`}>{carta.elo}</span>
       </div>
 
