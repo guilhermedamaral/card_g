@@ -98,6 +98,14 @@ export default function Album() {
   const qtdEscolhido = pacotes.find((p) => String(p.id) === String(pacoteEscolhido))?.quantidade ?? 0
   const cartasDoAlbum = cartas.filter((c) => c.anime === albumAtual)
 
+  // Vai para o álbum anterior (-1) ou próximo (+1); do último volta para o primeiro
+  function mudarAlbum(passo) {
+    if (albuns.length === 0) return
+    const i = albuns.findIndex((a) => a.anime === albumAtual)
+    const novo = (i + passo + albuns.length) % albuns.length
+    setAlbumAtual(albuns[novo].anime)
+  }
+
   function textoRevelacao(d) {
     if (d.nova) return 'Carta nova!'
     if (d.subiu_elo) return `Cópia! Sua carta subiu para o elo ${d.carta.elo}`
@@ -179,19 +187,20 @@ export default function Album() {
 
       {observando && <ObservarCarta carta={observando} onFechar={() => setObservando(null)} />}
 
-      <nav className="abas">
-        {albuns.map((a) => {
-          const tenho = cartas.filter((c) => c.anime === a.anime).length
-          return (
-            <button
-              key={a.anime}
-              className={`aba ${a.anime === albumAtual ? 'ativa' : ''}`}
-              onClick={() => setAlbumAtual(a.anime)}
-            >
-              {a.nome} ({tenho}/{a.total})
-            </button>
-          )
-        })}
+      <nav className="navegar-album">
+        <button className="botao-seta" onClick={() => mudarAlbum(-1)} title="Álbum anterior">
+          {'<<'}
+        </button>
+        <select className="seletor" value={albumAtual ?? ''} onChange={(e) => setAlbumAtual(e.target.value)}>
+          {albuns.map((a) => (
+            <option key={a.anime} value={a.anime}>
+              {a.nome} ({cartas.filter((c) => c.anime === a.anime).length}/{a.total})
+            </option>
+          ))}
+        </select>
+        <button className="botao-seta" onClick={() => mudarAlbum(1)} title="Próximo álbum">
+          {'>>'}
+        </button>
       </nav>
 
       <section className="grade-cartas">

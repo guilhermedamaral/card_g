@@ -158,3 +158,14 @@ body {
   cursor: pointer;
 }
 .aba.ativa { background: linear-gradient(160deg, #ff7ab6, #7a5cff); border-color: transparent; }
+
+.navegar-album { display: flex; gap: 0.6rem; align-items: center; justify-content: center; margin-top: 1rem; }
+.botao-seta {
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  border: none;
+  font-weight: 800;
+  color: white;
+  background: linear-gradient(160deg, #ff7ab6, #7a5cff);
+  cursor: pointer;
+}
