@@ -4,7 +4,7 @@ import time
 from pathlib import Path
 
 DB_PATH = Path(__file__).resolve().parent.parent / "card_g.db"
-VERSAO_BANCO = 3
+VERSAO_BANCO = 4
 
 # Tier: fixo da carta, só mostra o quão rara ela é. Sigla aparece na carta.
 TIERS = {
@@ -30,11 +30,6 @@ ELOS = [
 # Valores base das cartas, iguais para todos os jogadores.
 # (id, nome, titulo, anime, tier, dano_base, defesa_base, renda_base)
 CARTAS = [
-    (1, "Kaito Renjiro", "Espadachim Errante", "original", "Comum", 2, 3, 1),
-    (2, "Mirei Hoshizora", "Maga das Estrelas", "original", "Incomum", 3, 2, 2),
-    (3, "Gonta Ishibashi", "Guardião de Pedra", "original", "Rara", 1, 6, 3),
-    (4, "Sayuri Kagenami", "Ninja das Sombras", "original", "Super Rara", 5, 3, 5),
-    (5, "Ryuen Tenkai", "Dragão Celestial", "original", "Lendária", 8, 7, 12),
     # Pacote Naruto
     (6, "Konohamaru Sarutobi", "Aprendiz da Folha", "naruto", "Comum", 2, 2, 1),
     (7, "Sakura Haruno", "Ninja Médica", "naruto", "Incomum", 3, 4, 2),
@@ -52,18 +47,15 @@ IMAGENS = {
 
 # (id, nome, anime, valor, raridade_base)
 PACOTES = [
-    (1, "Pacote Inicial", "original", 1, 1),
-    (2, "Naruto", "naruto", 1, 1),
+    (2, "Naruto", "naruto", 100, 1),
 ]
+
+# Pacote que todo jogador novo ganha ao começar
+PACOTE_INICIAL_ID = 2
 
 # Quais cartas cada pacote pode dar, e a chance (peso) de cada uma.
 # (pacote_id, carta_id, peso)
 PACOTE_CARTAS = [
-    (1, 1, 50),  # Comum
-    (1, 2, 25),  # Incomum
-    (1, 3, 15),  # Rara
-    (1, 4, 7),   # Super Rara
-    (1, 5, 3),   # Lendária
     (2, 6, 50),  # Comum
     (2, 7, 25),  # Incomum
     (2, 8, 15),  # Rara
@@ -169,10 +161,26 @@ def _criar_tabelas(conn: sqlite3.Connection) -> None:
 
 
 def _semear(conn: sqlite3.Connection) -> None:
+    """Deixa cartas e pacotes do banco iguais às listas acima (cria, atualiza e remove)."""
     conn.executemany("INSERT OR REPLACE INTO carta VALUES (?, ?, ?, ?, ?, ?, ?, ?)", CARTAS)
     conn.executemany("INSERT OR REPLACE INTO pacote VALUES (?, ?, ?, ?, ?)", PACOTES)
     conn.execute("DELETE FROM pacote_carta")
     conn.executemany("INSERT INTO pacote_carta VALUES (?, ?, ?)", PACOTE_CARTAS)
+
+    # Remove o que saiu das listas, junto com o que os jogadores tinham disso
+    ids_cartas = ",".join(str(c[0]) for c in CARTAS)
+    ids_pacotes = ",".join(str(p[0]) for p in PACOTES)
+    conn.execute(f"DELETE FROM carta_jogador WHERE carta_id NOT IN ({ids_cartas})")
+    conn.execute(f"DELETE FROM carta WHERE id NOT IN ({ids_cartas})")
+    conn.execute(f"DELETE FROM pacote_jogador WHERE pacote_id NOT IN ({ids_pacotes})")
+    conn.execute(f"DELETE FROM pacote WHERE id NOT IN ({ids_pacotes})")
+
+
+def _limpar_jogadores(conn: sqlite3.Connection) -> None:
+    """Versão 4: zera a conta (moedas, cartas e pacotes). O jogador é recriado do zero."""
+    conn.execute("DELETE FROM carta_jogador")
+    conn.execute("DELETE FROM pacote_jogador")
+    conn.execute("DELETE FROM jogador")
 
 
 def _migrar_da_versao_2(conn: sqlite3.Connection) -> None:
@@ -223,14 +231,16 @@ def init_db() -> None:
             conn.execute("PRAGMA foreign_keys = ON")
         else:
             _criar_tabelas(conn)
-            _semear(conn)
+        if 0 < versao < 4:
+            _limpar_jogadores(conn)
+        _semear(conn)
 
         if not conn.execute("SELECT 1 FROM jogador WHERE id = 1").fetchone():
-            # Jogador novo começa com 1 pacote
+            # Jogador novo começa com 1 pacote do PACOTE_INICIAL_ID
             conn.execute(
                 "INSERT INTO jogador (id, moedas, ultima_coleta) VALUES (1, 0, ?)", (time.time(),)
             )
-            conn.execute("INSERT INTO pacote_jogador VALUES (1, 1, 1)")
+            conn.execute("INSERT INTO pacote_jogador VALUES (1, ?, 1)", (PACOTE_INICIAL_ID,))
 
         if versao != VERSAO_BANCO:
             conn.execute(f"PRAGMA user_version = {VERSAO_BANCO}")
