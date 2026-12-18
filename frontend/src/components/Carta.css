@@ -1,0 +1,105 @@
+.carta {
+  --cor: #2bb3c9;
+  position: relative;
+  width: 200px;
+  aspect-ratio: 5 / 7;
+  border-radius: 12px;
+  border: 3px solid var(--cor);
+  background: linear-gradient(160deg, #2a1f45, #120a24);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  text-align: left;
+}
+/* Cor da carta pelo tier */
+.tier-comum { --cor: #8a94a6; }
+.tier-incomum { --cor: #3fbf6f; }
+.tier-rara { --cor: #2b8fd9; }
+.tier-super-rara { --cor: #a35cff; }
+.tier-lendaria { --cor: #ffb020; }
+.tier-evento { --cor: #ff4f7b; }
+
+.clicavel { cursor: pointer; transition: transform 0.15s ease; }
+.clicavel:hover { transform: translateY(-4px); }
+
+.carta-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.selos-direita { display: flex; gap: 3px; }
+
+.selo {
+  background: var(--cor);
+  color: white;
+  min-width: 40px;
+  padding: 2px 6px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+.selo-tier { border-bottom-right-radius: 10px; }
+
+.selo .rotulo { font-size: 0.6rem; font-weight: 700; opacity: 0.9; }
+.selo .valor { font-size: 1.5rem; font-weight: 800; font-style: italic; }
+
+.carta-arte {
+  flex: 1;
+  margin: 8px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Selo do elo da carta do jogador */
+.elo {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #1a1030;
+}
+.elo-normal { background: #d9d6e3; }
+.elo-bronze { background: linear-gradient(135deg, #e0a070, #a0602d); }
+.elo-prata { background: linear-gradient(135deg, #f2f2f2, #a9b0bb); }
+.elo-ouro { background: linear-gradient(135deg, #ffe27a, #d9a400); }
+.elo-platina { background: linear-gradient(135deg, #d8fff6, #6fc9c0); }
+.elo-diamante { background: linear-gradient(135deg, #c9f1ff, #6aa8ff, #c58bff); }
+
+.carta-rodape {
+  background: var(--cor);
+  color: white;
+  padding: 6px 8px;
+}
+.carta-nome { font-size: 1.05rem; font-weight: 800; }
+.carta-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+}
+.carta-renda {
+  background: rgba(0, 0, 0, 0.35);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.carta-qtd {
+  position: absolute;
+  bottom: 52px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
