@@ -122,7 +122,7 @@ body {
 }
 .observar .carta { width: 240px; }
 .observar-info { text-align: left; min-width: 240px; }
-.observar-info h2 { margin: 0; }
+.observar-info h2 { margin: 0 0 1rem; }
 .observar-titulo { margin: 0.2rem 0 1rem; opacity: 0.7; }
 .observar-info dl { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1rem; margin: 0; }
 .observar-info dt { opacity: 0.6; }

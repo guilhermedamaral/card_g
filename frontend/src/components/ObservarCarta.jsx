@@ -12,7 +12,6 @@ export default function ObservarCarta({ carta, aviso, acoes, onFechar }) {
         <Carta carta={carta} />
         <div className="observar-info">
           <h2>{carta.nome}</h2>
-          <p className="observar-titulo">{carta.titulo}</p>
           <dl>
             <dt>Tier</dt>
             <dd>{carta.tier}</dd>

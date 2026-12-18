@@ -9,7 +9,7 @@ function classeTier(tier) {
 // - canto superior esquerdo: tier (fixo da carta)
 // - canto superior direito: dano e defesa
 // - meio: espaço da arte (vazio por enquanto) e o elo da sua carta
-// - faixa de baixo: nome, título e renda por segundo
+// - faixa de baixo: nome e renda por segundo
 export default function Carta({ carta, onClick }) {
   return (
     <div
@@ -40,11 +40,8 @@ export default function Carta({ carta, onClick }) {
       </div>
 
       <div className="carta-rodape">
-        <div className="carta-nome">{carta.nome}</div>
-        <div className="carta-linha">
-          <span className="carta-titulo">{carta.titulo}</span>
-          <span className="carta-renda">🪙 {carta.renda}/s</span>
-        </div>
+        <span className="carta-nome" title={carta.nome}>{carta.nome}</span>
+        <span className="carta-renda">🪙 {carta.renda}/s</span>
       </div>
 
       {carta.copias > 1 && <div className="carta-qtd">x{carta.copias}</div>}

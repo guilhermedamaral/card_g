@@ -88,16 +88,23 @@
   background: var(--cor);
   color: white;
   padding: 6px 8px;
-}
-.carta-nome { font-size: 1.05rem; font-weight: 800; }
-.carta-linha {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 6px;
-  font-size: 0.7rem;
+}
+/* Nome sempre numa linha só; se não couber, termina com "..." */
+.carta-nome {
+  font-size: 0.95rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 .carta-renda {
+  font-size: 0.7rem;
+  flex-shrink: 0;
   background: rgba(0, 0, 0, 0.35);
   padding: 1px 6px;
   border-radius: 6px;
@@ -107,7 +114,7 @@
 
 .carta-qtd {
   position: absolute;
-  bottom: 52px;
+  bottom: 44px;
   right: 8px;
   background: rgba(0, 0, 0, 0.7);
   padding: 2px 8px;
