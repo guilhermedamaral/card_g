@@ -13,6 +13,9 @@ export default function Album() {
   const [observando, setObservando] = useState(null)
   const [erro, setErro] = useState('')
   const [precos, setPrecos] = useState({}) // valor de cada pacote, pelo id
+  const [albuns, setAlbuns] = useState([])
+  const [albumAtual, setAlbumAtual] = useState(null) // anime do álbum mostrado
+  const [pacoteEscolhido, setPacoteEscolhido] = useState('')
 
   async function carregar() {
     try {
@@ -20,6 +23,12 @@ export default function Album() {
       setCartas(a.cartas)
       setPacotes(a.pacotes)
       setTotal(a.total_cartas)
+      setAlbuns(a.albuns)
+      setAlbumAtual((atual) => atual ?? a.albuns[0]?.anime ?? null)
+      // mantém o pacote escolhido se ainda houver dele; senão escolhe o primeiro
+      setPacoteEscolhido((atual) =>
+        a.pacotes.some((p) => String(p.id) === String(atual)) ? atual : String(a.pacotes[0]?.id ?? '')
+      )
     } catch {
       setErro('Não consegui falar com o backend. Ele está rodando?')
     }
@@ -86,6 +95,9 @@ export default function Album() {
     </div>
   )
 
+  const qtdEscolhido = pacotes.find((p) => String(p.id) === String(pacoteEscolhido))?.quantidade ?? 0
+  const cartasDoAlbum = cartas.filter((c) => c.anime === albumAtual)
+
   function textoRevelacao(d) {
     if (d.nova) return 'Carta nova!'
     if (d.subiu_elo) return `Cópia! Sua carta subiu para o elo ${d.carta.elo}`
@@ -104,29 +116,38 @@ export default function Album() {
       <p className="subtitulo">{cartas.length} de {total} cartas · clique numa carta para observar</p>
 
       <section className="pacotes-fechados">
-        {pacotes.length === 0 && (
+        {pacotes.length === 0 ? (
           <p className="status aviso">
             Nenhum pacote fechado. <Link to="/loja" className="voltar">Comprar na LOJA</Link>
           </p>
-        )}
-        {pacotes.map((p) => (
-          <div key={p.id} className="pacote-fechado">
-            <strong>📦 {p.nome} ({p.quantidade})</strong>
+        ) : (
+          <div className="pacote-fechado">
+            <select
+              className="seletor"
+              value={pacoteEscolhido}
+              onChange={(e) => setPacoteEscolhido(e.target.value)}
+            >
+              {pacotes.map((p) => (
+                <option key={p.id} value={p.id}>
+                  📦 {p.nome} ({p.quantidade})
+                </option>
+              ))}
+            </select>
             <div className="botoes">
-              <button className="botao-acao" onClick={() => abrirPacote(p.id, 1)}>
+              <button className="botao-acao" onClick={() => abrirPacote(Number(pacoteEscolhido), 1)}>
                 Abrir 1
               </button>
               <button
                 className="botao-acao"
-                onClick={() => abrirPacote(p.id, 10)}
-                disabled={p.quantidade < 10}
-                title={p.quantidade < 10 ? 'Precisa de 10 pacotes' : ''}
+                onClick={() => abrirPacote(Number(pacoteEscolhido), 10)}
+                disabled={qtdEscolhido < 10}
+                title={qtdEscolhido < 10 ? 'Precisa de 10 pacotes' : ''}
               >
                 Abrir 10
               </button>
             </div>
           </div>
-        ))}
+        )}
       </section>
       {erro && <p className="status aviso">{erro}</p>}
 
@@ -158,9 +179,26 @@ export default function Album() {
 
       {observando && <ObservarCarta carta={observando} onFechar={() => setObservando(null)} />}
 
+      <nav className="abas">
+        {albuns.map((a) => {
+          const tenho = cartas.filter((c) => c.anime === a.anime).length
+          return (
+            <button
+              key={a.anime}
+              className={`aba ${a.anime === albumAtual ? 'ativa' : ''}`}
+              onClick={() => setAlbumAtual(a.anime)}
+            >
+              {a.nome} ({tenho}/{a.total})
+            </button>
+          )
+        })}
+      </nav>
+
       <section className="grade-cartas">
-        {cartas.length === 0 && <p className="status aviso">Nenhuma carta ainda. Abra um pacote!</p>}
-        {cartas.map((c) => (
+        {cartasDoAlbum.length === 0 && (
+          <p className="status aviso">Nenhuma carta deste álbum ainda. Abra um pacote!</p>
+        )}
+        {cartasDoAlbum.map((c) => (
           <Carta key={c.id} carta={c} onClick={() => setObservando(c)} />
         ))}
       </section>

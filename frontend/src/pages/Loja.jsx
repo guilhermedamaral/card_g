@@ -77,7 +77,6 @@ export default function Loja() {
       )}
 
       <div className="links">
-        <Link to="/album" className="voltar">Ir para o Álbum</Link>
         <Link to="/" className="voltar">← Voltar ao índice</Link>
       </div>
     </main>

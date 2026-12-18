@@ -123,9 +123,22 @@ def album():
             (JOGADOR_ID,),
         ).fetchall()
         total = conn.execute("SELECT COUNT(*) FROM carta").fetchone()[0]
+        # Um álbum por anime, com o nome do pacote daquele anime e o total de cartas
+        albuns = conn.execute(
+            """
+            SELECT c.anime,
+                   COALESCE((SELECT p.nome FROM pacote p WHERE p.anime = c.anime ORDER BY p.id LIMIT 1),
+                            c.anime) AS nome,
+                   COUNT(*) AS total
+            FROM carta c
+            GROUP BY c.anime
+            ORDER BY MIN(c.id)
+            """
+        ).fetchall()
     return {
         "cartas": [montar_carta(c) for c in cartas],
         "pacotes": [dict(p) for p in pacotes],
+        "albuns": [dict(a) for a in albuns],
         "total_cartas": total,
     }
 

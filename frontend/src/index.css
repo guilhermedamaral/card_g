@@ -137,3 +137,24 @@ body {
 .resultado-texto { font-weight: 700; font-size: 0.9rem; }
 
 .acoes-revelacao { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; cursor: default; }
+
+.seletor {
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: #241645;
+  color: #f4f1ff;
+}
+
+.abas { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem; }
+.aba {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: #f4f1ff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.aba.ativa { background: linear-gradient(160deg, #ff7ab6, #7a5cff); border-color: transparent; }
